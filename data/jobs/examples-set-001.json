@@ -1,0 +1,21 @@
+{
+  "jobId": "examples-set-001",
+  "elements": [
+    {
+      "id": "poker-chips",
+      "description": "several stacks of white poker chips with metallic gold edge segments, one chip lying flat in front, studio product shot, no numbers on the chips, no other objects"
+    },
+    {
+      "id": "gift-box-green",
+      "description": "a single forest green gift box with a pale gold ribbon and a large gold bow, three-quarter view, rounded corners, no other objects"
+    },
+    {
+      "id": "vip-gold-card",
+      "description": "a thick rounded gold VIP membership card with raised VIP letters and a glossy red ribbon and bow wrapped around it, three-quarter view, no other objects"
+    },
+    {
+      "id": "hearts-royal-flush",
+      "description": "a fanned royal flush of hearts playing cards, ace of hearts on top fully visible, 10 J Q K of hearts overlapping behind it, clean white cards with red hearts, diagonal fan, no other objects"
+    }
+  ]
+}

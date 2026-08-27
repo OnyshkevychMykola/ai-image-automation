@@ -1,0 +1,87 @@
+{
+  "name": "ai-image-automation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/desktop/main.cjs",
+  "description": "Windows app for generating reusable transparent PNG elements",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "spike:compose": "tsx src/cli/spike-compose.ts",
+    "spike:generate": "tsx src/cli/spike-generate.ts",
+    "spike:generate:reuse": "tsx src/cli/spike-generate.ts --reuse",
+    "generate": "tsx src/cli/generate.ts",
+    "spike:elements": "tsx src/cli/spike-elements.ts",
+    "build:desktop": "node scripts/build-desktop.mjs",
+    "desktop": "npm run build:desktop && electron .",
+    "bundle:rembg": "powershell -ExecutionPolicy Bypass -File scripts/bundle-rembg.ps1",
+    "dist:win": "npm run build:desktop && npm run bundle:rembg && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "sharp": "^0.34.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.5",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.1"
+  },
+  "build": {
+    "appId": "com.elementgen.app",
+    "productName": "ElementGen",
+    "copyright": "Copyright © ElementGen",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/desktop/**/*",
+      "package.json",
+      "node_modules/sharp/**/*",
+      "node_modules/@img/**/*",
+      "node_modules/detect-libc/**/*",
+      "node_modules/semver/**/*"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/sharp/**",
+      "**/node_modules/@img/**"
+    ],
+    "npmRebuild": true,
+    "extraResources": [
+      {
+        "from": "build/rembg",
+        "to": "rembg"
+      },
+      {
+        "from": "scripts/rembg-cutout.py",
+        "to": "rembg-cutout.py"
+      },
+      {
+        "from": "config/secrets.example.json",
+        "to": "secrets.example.json"
+      }
+    ],
+    "win": {
+      "target": ["nsis"],
+      "signAndEditExecutable": false,
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "include": "scripts/installer-per-user.nsh",
+      "shortcutName": "ElementGen",
+      "uninstallDisplayName": "ElementGen"
+    }
+  }
+}

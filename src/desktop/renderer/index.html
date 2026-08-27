@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElementGen</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="appHeader">
+      <h1 class="appTitle">ElementGen</h1>
+      <nav class="screenNav" aria-label="Screens">
+        <button type="button" class="showGenerateScreenButton isActiveNavButton" data-screen="generate">Generate</button>
+        <button type="button" class="showCatalogScreenButton" data-screen="catalog">Catalog</button>
+        <button type="button" class="showSettingsScreenButton" data-screen="settings">Settings</button>
+      </nav>
+    </header>
+
+    <p class="setupRequiredBanner" hidden>Add Cloudflare credentials in Settings before generating.</p>
+
+    <section class="generateScreen isActiveScreen" data-screen="generate">
+      <h2 class="screenHeading">Generate</h2>
+      <p class="screenHelp">Pick a job JSON file, then generate transparent PNG elements.</p>
+      <p class="selectedJobFilePath">No job selected</p>
+      <div class="generateActionsRow">
+        <button type="button" class="chooseJobFileButton">Choose job JSON</button>
+        <button type="button" class="runGenerateJobButton" disabled>Generate</button>
+        <button type="button" class="openOutputsFolderButton">Open outputs folder</button>
+      </div>
+      <pre class="generateProgressLog" aria-live="polite"></pre>
+    </section>
+
+    <section class="catalogScreen" data-screen="catalog" hidden>
+      <h2 class="screenHeading">Catalog</h2>
+      <p class="screenHelp">Add a type. The optional PNG is for humans only and is not sent to the model.</p>
+      <form class="catalogTypeForm">
+        <label class="catalogTypeIdLabel">
+          Id
+          <input class="catalogTypeIdInput" name="id" required pattern="[a-zA-Z0-9._-]+" placeholder="gift-box" />
+        </label>
+        <label class="catalogPromptLabel">
+          Prompt
+          <textarea class="catalogPromptInput" name="prompt" required rows="3" placeholder="a single gift box, studio product shot"></textarea>
+        </label>
+        <fieldset class="catalogAllowedFieldsGroup">
+          <legend>Allowed fields</legend>
+          <label><input type="checkbox" class="catalogFieldColorCheckbox" value="color" /> color</label>
+          <label><input type="checkbox" class="catalogFieldRibbonCheckbox" value="ribbon" /> ribbon</label>
+          <label><input type="checkbox" class="catalogFieldNotesCheckbox" value="notes" checked /> notes</label>
+        </fieldset>
+        <label class="catalogExtraFieldsLabel">
+          Extra fields (comma-separated)
+          <input class="catalogExtraFieldsInput" name="extraFields" placeholder="size" />
+        </label>
+        <p class="catalogReferencePathLabel">No reference PNG</p>
+        <div class="catalogActionsRow">
+          <button type="button" class="chooseCatalogReferenceButton">Choose PNG</button>
+          <button type="submit" class="saveCatalogTypeButton">Save type</button>
+        </div>
+      </form>
+      <h3 class="catalogTypesHeading">Saved types</h3>
+      <ul class="catalogTypesList"></ul>
+    </section>
+
+    <section class="settingsScreen" data-screen="settings" hidden>
+      <h2 class="screenHeading">Settings</h2>
+      <p class="screenHelp">Stored in config/secrets.json next to the app. Never baked into the installer.</p>
+      <form class="secretsForm">
+        <label class="cloudflareAccountIdLabel">
+          Cloudflare account id
+          <input class="cloudflareAccountIdInput" name="accountId" autocomplete="off" />
+        </label>
+        <label class="cloudflareApiTokenLabel">
+          Cloudflare API token
+          <input class="cloudflareApiTokenInput" name="apiToken" type="password" autocomplete="off" />
+        </label>
+        <label class="rembgModelLabel">
+          rembg model
+          <input class="rembgModelInput" name="rembgModel" value="u2net" />
+        </label>
+        <button type="submit" class="saveSecretsButton">Save secrets</button>
+      </form>
+      <p class="secretsSaveStatus" aria-live="polite"></p>
+      <p class="rembgRuntimePathLabel"></p>
+    </section>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+build/
+.env
+config/secrets.json
+/catalog/
+/jobs/
+outputs/
+.venv-rembg/
+*.log
+.DS_Store

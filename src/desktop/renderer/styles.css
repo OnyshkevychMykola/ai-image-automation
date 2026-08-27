@@ -1,0 +1,173 @@
+:root {
+  --appBackground: #1a1b1e;
+  --surfaceBackground: #25262b;
+  --primaryText: #f5f5f5;
+  --mutedText: #c1c2c5;
+  --accentFill: #4c6ef5;
+  --accentText: #ffffff;
+  --borderLine: #373a40;
+  --dangerText: #fa5252;
+  --successText: #69db7c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--appBackground);
+  color: var(--primaryText);
+  font: 14px/1.45 Segoe UI, sans-serif;
+}
+
+body {
+  padding: 16px 20px 24px;
+}
+
+.appHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.appTitle {
+  margin: 0;
+  font-size: 20px;
+}
+
+.screenNav {
+  display: flex;
+  gap: 8px;
+}
+
+.screenNav button,
+.generateActionsRow button,
+.catalogActionsRow button,
+.saveSecretsButton,
+.saveCatalogTypeButton {
+  background: var(--surfaceBackground);
+  color: var(--primaryText);
+  border: 1px solid var(--borderLine);
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.screenNav .isActiveNavButton,
+.runGenerateJobButton,
+.saveCatalogTypeButton,
+.saveSecretsButton {
+  background: var(--accentFill);
+  color: var(--accentText);
+  border-color: var(--accentFill);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.setupRequiredBanner {
+  background: var(--surfaceBackground);
+  color: var(--dangerText);
+  border: 1px solid var(--borderLine);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 0 0 16px;
+}
+
+.screenHeading {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.screenHelp,
+.selectedJobFilePath,
+.catalogReferencePathLabel,
+.rembgRuntimePathLabel,
+.secretsSaveStatus {
+  color: var(--mutedText);
+}
+
+.generateActionsRow,
+.catalogActionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.generateProgressLog {
+  background: var(--surfaceBackground);
+  border: 1px solid var(--borderLine);
+  border-radius: 6px;
+  min-height: 240px;
+  max-height: 420px;
+  overflow: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+}
+
+.catalogTypeForm,
+.secretsForm {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.catalogTypeForm label,
+.secretsForm label,
+.catalogAllowedFieldsGroup {
+  display: grid;
+  gap: 6px;
+}
+
+.catalogAllowedFieldsGroup {
+  border: 1px solid var(--borderLine);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.catalogAllowedFieldsGroup label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input,
+textarea {
+  background: var(--surfaceBackground);
+  color: var(--primaryText);
+  border: 1px solid var(--borderLine);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.catalogTypesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.catalogTypeListItem {
+  background: var(--surfaceBackground);
+  border: 1px solid var(--borderLine);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.catalogTypeListItemName {
+  font-weight: 600;
+}
+
+.catalogTypeListItemPrompt {
+  color: var(--mutedText);
+  margin: 4px 0 0;
+}
