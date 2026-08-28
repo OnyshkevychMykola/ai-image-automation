@@ -29,6 +29,29 @@
         <button type="button" class="openOutputsFolderButton">Open outputs folder</button>
       </div>
       <pre class="generateProgressLog" aria-live="polite"></pre>
+
+      <h3 class="screenSubheading">Or describe elements</h3>
+      <p class="screenHelp">
+        Catalog id, optionally with ": refinement". Separate elements with ";". Prefix an id with "+" for a
+        one-off element that isn't in the catalog, e.g. padlock-keys:black color; +ribbon-box:teal ribbon
+      </p>
+      <form class="elementsTextForm">
+        <label class="elementsJobIdLabel">
+          Job ID
+          <input class="elementsJobIdInput" name="jobId" required pattern="[a-zA-Z0-9._-]+" placeholder="casino-set-002" />
+        </label>
+        <label class="elementsTextLabel">
+          Elements
+          <textarea
+            class="elementsTextInput"
+            name="elementsText"
+            required
+            rows="3"
+            placeholder="padlock-keys:black color; +ribbon-box:teal ribbon"
+          ></textarea>
+        </label>
+        <button type="submit" class="runElementsTextButton">Generate</button>
+      </form>
     </section>
 
     <section class="catalogScreen" data-screen="catalog" hidden>
@@ -77,7 +100,7 @@
         </label>
         <label class="rembgModelLabel">
           rembg model
-          <input class="rembgModelInput" name="rembgModel" value="u2net" />
+          <input class="rembgModelInput" name="rembgModel" value="isnet-general-use" />
         </label>
         <button type="submit" class="saveSecretsButton">Save secrets</button>
       </form>

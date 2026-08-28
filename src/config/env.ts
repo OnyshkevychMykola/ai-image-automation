@@ -46,7 +46,7 @@ export function loadSecretsFromLayout(layout: AppLayout): AppSecrets {
   return parseSecrets({
     CLOUDFLARE_ACCOUNT_ID: process.env.CLOUDFLARE_ACCOUNT_ID ?? "",
     CLOUDFLARE_API_TOKEN: process.env.CLOUDFLARE_API_TOKEN ?? "",
-    REMBG_MODEL: process.env.REMBG_MODEL ?? "u2net",
+    REMBG_MODEL: process.env.REMBG_MODEL ?? "isnet-general-use",
   });
 }
 
@@ -56,17 +56,17 @@ export function loadCloudflareEnv(layout: AppLayout = layoutFromCwd()): Cloudfla
 }
 
 export function loadRembgEnv(layout: AppLayout = layoutFromCwd()): RembgEnv {
-  let model = "u2net";
+  let model = "isnet-general-use";
   if (existsSync(layout.secretsPath)) {
     try {
       const raw = JSON.parse(readFileSync(layout.secretsPath, "utf8")) as { REMBG_MODEL?: string };
       if (raw.REMBG_MODEL?.trim()) model = raw.REMBG_MODEL.trim();
     } catch {
-      model = "u2net";
+      model = "isnet-general-use";
     }
   } else {
     loadDotEnv(path.join(layout.appRoot, ".env"));
-    model = process.env.REMBG_MODEL?.trim() || "u2net";
+    model = process.env.REMBG_MODEL?.trim() || "isnet-general-use";
   }
   return {
     pythonPath: process.env.REMBG_PYTHON?.trim() || layout.pythonPath,

@@ -21,7 +21,7 @@ export const elementJobSchema = z
       .string()
       .min(1)
       .default("watermark, caption, poster, website UI, laptop, phone, scenery, room, frame, border, blurry"),
-    matteColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/).default("#FFFFFF"),
+    matteColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/).default("#808080"),
     elements: z.array(elementSchema).min(1).max(4),
   })
   .superRefine((job, ctx) => {

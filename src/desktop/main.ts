@@ -4,8 +4,10 @@ import { listCatalogTypes, saveCatalogType } from "../config/catalog-store.ts";
 import { ensureAppDirectories, ensureSecretsFile, readSecretsFile, writeSecretsFile } from "../config/folders.ts";
 import type { AppLayout } from "../config/paths.ts";
 import { resolveRuntimeLayout } from "../config/runtime-layout.ts";
-import { runJobFile } from "../cli/run-job.ts";
+import { runJob, runJobFile } from "../cli/run-job.ts";
 import { parseCatalogType } from "../domain/catalog.ts";
+import { parseElementShorthand } from "../domain/element-shorthand.ts";
+import { parseElementJob } from "../domain/job.ts";
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -83,6 +85,22 @@ function registerIpc() {
     }
   });
 
+  ipcMain.handle("job:runFromElements", async (_event, payload: { jobId: string; elementsText: string }) => {
+    const layout = appLayout();
+    try {
+      const catalog = await listCatalogTypes(layout.catalogDir);
+      const elements = parseElementShorthand(payload.elementsText, catalog);
+      const job = parseElementJob({ jobId: payload.jobId, elements });
+      const summary = await runJob(job, layout, (line) => sendLog(line));
+      sendLog(`Done. Output: ${summary.outputDir}`);
+      return { ok: true, summary };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      sendLog(`Error: ${message}`);
+      return { ok: false, error: message };
+    }
+  });
+
   ipcMain.handle("catalog:list", async () => {
     const layout = appLayout();
     return listCatalogTypes(layout.catalogDir);
@@ -114,7 +132,7 @@ function registerIpc() {
     await writeSecretsFile(layout, {
       CLOUDFLARE_ACCOUNT_ID: secrets.accountId,
       CLOUDFLARE_API_TOKEN: secrets.apiToken,
-      REMBG_MODEL: secrets.rembgModel || "u2net",
+      REMBG_MODEL: secrets.rembgModel || "isnet-general-use",
     });
     return appState();
   });

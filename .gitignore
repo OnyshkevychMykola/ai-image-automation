@@ -10,3 +10,4 @@ outputs/
 .venv-rembg/
 *.log
 .DS_Store
+.idea

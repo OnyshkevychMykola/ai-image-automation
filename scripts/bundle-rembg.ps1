@@ -10,7 +10,8 @@ $Dest = Join-Path $Root "build\rembg"
 $PythonVersion = "3.12.10"
 $EmbedUrl = "https://www.python.org/ftp/python/$PythonVersion/python-$PythonVersion-embed-amd64.zip"
 $GetPipUrl = "https://bootstrap.pypa.io/get-pip.py"
-$U2netUrl = "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx"
+$ModelName = "isnet-general-use"
+$ModelUrl = "https://github.com/danielgatis/rembg/releases/download/v0.0.0/$ModelName.onnx"
 
 if ((Test-Path (Join-Path $Dest "python.exe")) -and -not $Force) {
   Write-Host "rembg bundle already exists at $Dest (pass -Force to rebuild)"
@@ -60,11 +61,11 @@ if ($LASTEXITCODE -ne 0) {
   throw "pip install rembg[cpu] failed"
 }
 
-$U2netDir = Join-Path $Dest "u2net"
-New-Item -ItemType Directory -Path $U2netDir -Force | Out-Null
-$U2netPath = Join-Path $U2netDir "u2net.onnx"
-Write-Host "Downloading u2net model"
-Invoke-WebRequest -Uri $U2netUrl -OutFile $U2netPath -UseBasicParsing
+$ModelDir = Join-Path $Dest $ModelName
+New-Item -ItemType Directory -Path $ModelDir -Force | Out-Null
+$ModelPath = Join-Path $ModelDir "$ModelName.onnx"
+Write-Host "Downloading $ModelName model"
+Invoke-WebRequest -Uri $ModelUrl -OutFile $ModelPath -UseBasicParsing
 
 Get-ChildItem $Dest -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
 Remove-Item $Work -Recurse -Force

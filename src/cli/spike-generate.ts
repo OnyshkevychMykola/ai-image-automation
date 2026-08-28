@@ -11,7 +11,7 @@ import { LocalRembgProvider } from "../providers/local-rembg-provider.ts";
 
 const WIDTH = 400;
 const HEIGHT = 210;
-const MATTE = "#FFFFFF";
+const MATTE = "#808080";
 const OUTPUT_DIR = path.resolve("outputs/spike-generate");
 
 async function main() {

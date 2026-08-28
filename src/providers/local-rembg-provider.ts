@@ -39,7 +39,7 @@ export class LocalRembgProvider implements BackgroundRemovalProvider {
     return new Promise((resolve, reject) => {
       const child = spawn(this.config.pythonPath, args, {
         windowsHide: true,
-        env: rembgProcessEnv(this.config.pythonPath),
+        env: rembgProcessEnv(this.config.pythonPath, this.config.model),
       });
       let output = "";
       const append = (chunk: Buffer) => {
@@ -67,14 +67,14 @@ export class LocalRembgProvider implements BackgroundRemovalProvider {
   }
 }
 
-export function rembgProcessEnv(pythonPath: string): NodeJS.ProcessEnv {
+export function rembgProcessEnv(pythonPath: string, model: string): NodeJS.ProcessEnv {
   const env = { ...process.env };
   const pythonHome = path.dirname(pythonPath);
   if (existsSync(path.join(pythonHome, "python312._pth")) || existsSync(path.join(pythonHome, "python313._pth"))) {
     env.PYTHONHOME = pythonHome;
   }
-  const u2netHome = path.join(pythonHome, "u2net");
-  if (existsSync(u2netHome)) env.U2NET_HOME = u2netHome;
+  const modelHome = path.join(pythonHome, model);
+  if (existsSync(modelHome)) env.U2NET_HOME = modelHome;
   return env;
 }
 

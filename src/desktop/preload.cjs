@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld("elementGen", {
   chooseJobJson: () => ipcRenderer.invoke("dialog:openJobJson"),
   choosePng: () => ipcRenderer.invoke("dialog:openPng"),
   runJob: (jobPath) => ipcRenderer.invoke("job:run", jobPath),
+  runJobFromElements: (payload) => ipcRenderer.invoke("job:runFromElements", payload),
   listCatalog: () => ipcRenderer.invoke("catalog:list"),
   saveCatalog: (payload) => ipcRenderer.invoke("catalog:save", payload),
   saveSecrets: (secrets) => ipcRenderer.invoke("secrets:save", secrets),

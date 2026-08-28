@@ -31,6 +31,6 @@ npm run bundle:rembg
 npm run dist:win
 ```
 
-`bundle:rembg` builds a portable CPython + `rembg[cpu]` + `u2net` tree under `build/rembg`. Do not copy a developer `.venv-rembg` into the installer.
+`bundle:rembg` builds a portable CPython + `rembg[cpu]` + `isnet-general-use` tree under `build/rembg`. Do not copy a developer `.venv-rembg` into the installer.
 
 Unsigned builds may show a SmartScreen warning.

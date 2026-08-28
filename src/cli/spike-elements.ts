@@ -7,7 +7,7 @@ import { buildElementPrompt } from "../pipeline/prompt.ts";
 import { CloudflareFluxProvider } from "../providers/cloudflare-flux-provider.ts";
 import { LocalRembgProvider } from "../providers/local-rembg-provider.ts";
 
-const MATTE = "#FFFFFF";
+const MATTE = "#808080";
 const OUTPUT_DIR = path.resolve("outputs/spike-elements");
 const STYLE =
   "glossy premium 3D product icon, smooth studio lighting, clean materials, isolated object, high contrast";

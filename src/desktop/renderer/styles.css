@@ -49,7 +49,8 @@ body {
 .generateActionsRow button,
 .catalogActionsRow button,
 .saveSecretsButton,
-.saveCatalogTypeButton {
+.saveCatalogTypeButton,
+.runElementsTextButton {
   background: var(--surfaceBackground);
   color: var(--primaryText);
   border: 1px solid var(--borderLine);
@@ -61,7 +62,8 @@ body {
 .screenNav .isActiveNavButton,
 .runGenerateJobButton,
 .saveCatalogTypeButton,
-.saveSecretsButton {
+.saveSecretsButton,
+.runElementsTextButton {
   background: var(--accentFill);
   color: var(--accentText);
   border-color: var(--accentFill);
@@ -114,7 +116,8 @@ button:disabled {
 }
 
 .catalogTypeForm,
-.secretsForm {
+.secretsForm,
+.elementsTextForm {
   display: grid;
   gap: 12px;
   max-width: 560px;
@@ -122,9 +125,15 @@ button:disabled {
 
 .catalogTypeForm label,
 .secretsForm label,
+.elementsTextForm label,
 .catalogAllowedFieldsGroup {
   display: grid;
   gap: 6px;
+}
+
+.screenSubheading {
+  margin: 20px 0 4px;
+  font-size: 14px;
 }
 
 .catalogAllowedFieldsGroup {

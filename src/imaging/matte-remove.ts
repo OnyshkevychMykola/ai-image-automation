@@ -2,19 +2,52 @@ import sharp from "sharp";
 
 export async function removeMatteBackground(input: Buffer, matteColor: string, tolerance = 28): Promise<Buffer> {
   const { data, info } = await sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const matte = sampleCornerMatte(data, info.width, info.height) ?? parseHexColor(matteColor);
+  const { width, height } = info;
+  const matte = sampleCornerMatte(data, width, height) ?? parseHexColor(matteColor);
   const maxDelta = tolerance * tolerance * 3;
 
-  for (let i = 0; i < data.length; i += 4) {
+  const matchesMatte = (pixelIndex: number) => {
+    const i = pixelIndex * 4;
     const dr = data[i] - matte.r;
     const dg = data[i + 1] - matte.g;
     const db = data[i + 2] - matte.b;
-    if (dr * dr + dg * dg + db * db <= maxDelta) {
-      data[i + 3] = 0;
-    }
+    return dr * dr + dg * dg + db * db <= maxDelta;
+  };
+
+  // Only clear matte-colored pixels reachable from the border. A global color-distance
+  // pass would also punch holes through matte-colored details inside the subject
+  // (e.g. bright highlights or light-colored parts) even though they never touch the background.
+  const visited = new Uint8Array(width * height);
+  const queue: number[] = [];
+
+  const enqueue = (x: number, y: number) => {
+    const p = y * width + x;
+    if (visited[p] || !matchesMatte(p)) return;
+    visited[p] = 1;
+    queue.push(p);
+  };
+
+  for (let x = 0; x < width; x++) {
+    enqueue(x, 0);
+    enqueue(x, height - 1);
+  }
+  for (let y = 0; y < height; y++) {
+    enqueue(0, y);
+    enqueue(width - 1, y);
   }
 
-  return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
+  while (queue.length > 0) {
+    const p = queue.pop() as number;
+    const x = p % width;
+    const y = (p - x) / width;
+    data[p * 4 + 3] = 0;
+    if (x > 0) enqueue(x - 1, y);
+    if (x < width - 1) enqueue(x + 1, y);
+    if (y > 0) enqueue(x, y - 1);
+    if (y < height - 1) enqueue(x, y + 1);
+  }
+
+  return sharp(data, { raw: { width, height, channels: 4 } }).png().toBuffer();
 }
 
 function sampleCornerMatte(

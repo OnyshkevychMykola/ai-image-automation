@@ -3,7 +3,7 @@ import { z } from "zod";
 const secretsSchema = z.object({
   CLOUDFLARE_ACCOUNT_ID: z.string().trim().min(1, "CLOUDFLARE_ACCOUNT_ID is required"),
   CLOUDFLARE_API_TOKEN: z.string().trim().min(1, "CLOUDFLARE_API_TOKEN is required"),
-  REMBG_MODEL: z.string().trim().min(1).default("u2net"),
+  REMBG_MODEL: z.string().trim().min(1).default("isnet-general-use"),
 });
 
 export type AppSecrets = {

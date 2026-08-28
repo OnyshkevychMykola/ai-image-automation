@@ -5,6 +5,9 @@ const setupRequiredBanner = document.querySelector(".setupRequiredBanner");
 const selectedJobFilePath = document.querySelector(".selectedJobFilePath");
 const runGenerateJobButton = document.querySelector(".runGenerateJobButton");
 const generateProgressLog = document.querySelector(".generateProgressLog");
+const elementsTextForm = document.querySelector(".elementsTextForm");
+const elementsJobIdInput = document.querySelector(".elementsJobIdInput");
+const elementsTextInput = document.querySelector(".elementsTextInput");
 const catalogTypesList = document.querySelector(".catalogTypesList");
 const catalogReferencePathLabel = document.querySelector(".catalogReferencePathLabel");
 const catalogTypeIdInput = document.querySelector(".catalogTypeIdInput");
@@ -63,7 +66,7 @@ function applyState(state) {
   setupRequiredBanner.hidden = !state.needsSetup;
   cloudflareAccountIdInput.value = state.secrets.CLOUDFLARE_ACCOUNT_ID;
   cloudflareApiTokenInput.value = state.secrets.CLOUDFLARE_API_TOKEN;
-  rembgModelInput.value = state.secrets.REMBG_MODEL || "u2net";
+  rembgModelInput.value = state.secrets.REMBG_MODEL || "isnet-general-use";
   rembgRuntimePathLabel.textContent = `rembg: ${state.paths.pythonPath}`;
   renderCatalog(state.catalog);
   return state;
@@ -106,6 +109,17 @@ runGenerateJobButton.addEventListener("click", async () => {
   runGenerateJobButton.disabled = false;
 });
 
+elementsTextForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const jobId = elementsJobIdInput.value.trim();
+  appendLog(`Starting ${jobId}`);
+  const result = await window.elementGen.runJobFromElements({
+    jobId,
+    elementsText: elementsTextInput.value,
+  });
+  if (!result.ok) appendLog(result.error);
+});
+
 document.querySelector(".openOutputsFolderButton").addEventListener("click", () => {
   window.elementGen.openOutputsFolder();
 });
@@ -142,7 +156,7 @@ document.querySelector(".secretsForm").addEventListener("submit", async (event) 
   const state = await window.elementGen.saveSecrets({
     accountId: cloudflareAccountIdInput.value.trim(),
     apiToken: cloudflareApiTokenInput.value.trim(),
-    rembgModel: rembgModelInput.value.trim() || "u2net",
+    rembgModel: rembgModelInput.value.trim() || "isnet-general-use",
   });
   applyState(state);
   secretsSaveStatus.textContent = state.needsSetup

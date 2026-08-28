@@ -27,11 +27,11 @@ describe("parseSecrets", () => {
     const secrets = parseSecrets({
       CLOUDFLARE_ACCOUNT_ID: "acc",
       CLOUDFLARE_API_TOKEN: "tok",
-      REMBG_MODEL: "u2net",
+      REMBG_MODEL: "isnet-general-use",
     });
     expect(secrets.accountId).toBe("acc");
     expect(secrets.apiToken).toBe("tok");
-    expect(secrets.rembgModel).toBe("u2net");
+    expect(secrets.rembgModel).toBe("isnet-general-use");
   });
 
   it("rejects missing tokens", () => {
@@ -54,10 +54,20 @@ describe("rembgProcessEnv", () => {
   it("sets U2NET_HOME when the sidecar model folder exists", async () => {
     const dir = await mkdtemp(path.join(tmpdir(), "rembg-home-"));
     try {
-      await mkdir(path.join(dir, "u2net"));
-      const env = rembgProcessEnv(path.join(dir, "python.exe"));
-      expect(env.U2NET_HOME).toBe(path.join(dir, "u2net"));
+      await mkdir(path.join(dir, "isnet-general-use"));
+      const env = rembgProcessEnv(path.join(dir, "python.exe"), "isnet-general-use");
+      expect(env.U2NET_HOME).toBe(path.join(dir, "isnet-general-use"));
       expect(env.PYTHONHOME).toBeUndefined();
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("does not set U2NET_HOME when the model folder is missing", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "rembg-home-"));
+    try {
+      const env = rembgProcessEnv(path.join(dir, "python.exe"), "isnet-general-use");
+      expect(env.U2NET_HOME).toBeUndefined();
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

@@ -20,14 +20,14 @@ describe("ensureSecretsFile", () => {
     await mkdir(resourcesDir, { recursive: true });
     await writeFile(
       path.join(appRoot, "config", "secrets.example.json"),
-      JSON.stringify({ CLOUDFLARE_ACCOUNT_ID: "", CLOUDFLARE_API_TOKEN: "", REMBG_MODEL: "u2net" }),
+      JSON.stringify({ CLOUDFLARE_ACCOUNT_ID: "", CLOUDFLARE_API_TOKEN: "", REMBG_MODEL: "isnet-general-use" }),
       "utf8",
     );
     const layout = resolveAppLayout({ appRoot, resourcesDir });
     const first = await ensureSecretsFile(layout);
     expect(first.created).toBe(true);
     const raw = JSON.parse(await readFile(layout.secretsPath, "utf8"));
-    expect(raw.REMBG_MODEL).toBe("u2net");
+    expect(raw.REMBG_MODEL).toBe("isnet-general-use");
     const second = await ensureSecretsFile(layout);
     expect(second.created).toBe(false);
   });
@@ -39,7 +39,7 @@ describe("ensureSecretsFile", () => {
     await writeSecretsFile(layout, {
       CLOUDFLARE_ACCOUNT_ID: "acc",
       CLOUDFLARE_API_TOKEN: "tok",
-      REMBG_MODEL: "u2net",
+      REMBG_MODEL: "isnet-general-use",
     });
     const raw = JSON.parse(await readFile(layout.secretsPath, "utf8"));
     expect(raw.CLOUDFLARE_ACCOUNT_ID).toBe("acc");

@@ -28,7 +28,7 @@ export async function ensureSecretsFile(layout: AppLayout): Promise<{ created: b
     const blank: SecretsFile = {
       CLOUDFLARE_ACCOUNT_ID: "",
       CLOUDFLARE_API_TOKEN: "",
-      REMBG_MODEL: "u2net",
+      REMBG_MODEL: "isnet-general-use",
     };
     await writeFile(layout.secretsPath, JSON.stringify(blank, null, 2), "utf8");
   }
@@ -40,7 +40,7 @@ export async function readSecretsFile(layout: AppLayout): Promise<SecretsFile> {
   return {
     CLOUDFLARE_ACCOUNT_ID: raw.CLOUDFLARE_ACCOUNT_ID ?? "",
     CLOUDFLARE_API_TOKEN: raw.CLOUDFLARE_API_TOKEN ?? "",
-    REMBG_MODEL: raw.REMBG_MODEL ?? "u2net",
+    REMBG_MODEL: raw.REMBG_MODEL ?? "isnet-general-use",
   };
 }
 
@@ -58,7 +58,7 @@ export async function writeSecretsFile(layout: AppLayout, secrets: SecretsFile):
   const file: SecretsFile = {
     CLOUDFLARE_ACCOUNT_ID: secrets.CLOUDFLARE_ACCOUNT_ID ?? "",
     CLOUDFLARE_API_TOKEN: secrets.CLOUDFLARE_API_TOKEN ?? "",
-    REMBG_MODEL: secrets.REMBG_MODEL?.trim() || "u2net",
+    REMBG_MODEL: secrets.REMBG_MODEL?.trim() || "isnet-general-use",
   };
   await writeFile(layout.secretsPath, JSON.stringify(file, null, 2), "utf8");
 }
