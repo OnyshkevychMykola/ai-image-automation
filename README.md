@@ -2,6 +2,8 @@
 
 Windows app that generates reusable transparent PNG elements. V1 does not composite onto laptop/phone banners.
 
+End-user instructions (non-technical, screen-by-screen): [docs/user-guide.md](docs/user-guide.md).
+
 ## CLI (development)
 
 ```bash
