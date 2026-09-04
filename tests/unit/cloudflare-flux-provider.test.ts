@@ -59,6 +59,41 @@ describe("CloudflareFluxProvider", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("sends multipart form data for flux-2-klein-4b instead of a JSON body", async () => {
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff]);
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ success: true, result: { image: jpeg.toString("base64") } }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const provider = new CloudflareFluxProvider({
+      accountId: "account-1",
+      apiToken: "token-1",
+      model: "@cf/black-forest-labs/flux-2-klein-4b",
+    });
+
+    const [candidate] = await provider.generate({
+      prompt: "a blue 3D shield on a white background",
+      candidateCount: 1,
+      seed: 7,
+    });
+
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(
+      "https://api.cloudflare.com/client/v4/accounts/account-1/ai/run/@cf/black-forest-labs/flux-2-klein-4b",
+    );
+    expect(init.body).toBeInstanceOf(FormData);
+    const body = init.body as FormData;
+    expect(body.get("prompt")).toBe("a blue 3D shield on a white background");
+    expect(body.get("width")).toBe("1024");
+    expect(body.get("height")).toBe("1024");
+    expect(body.get("seed")).toBe("7");
+    expect(init.headers["Content-Type"]).toBeUndefined();
+    expect(candidate.model).toBe("@cf/black-forest-labs/flux-2-klein-4b");
+  });
+
   it("throws on a non-success API response", async () => {
     vi.stubGlobal(
       "fetch",

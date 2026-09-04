@@ -17,7 +17,7 @@ export async function runJob(
   const rembg = loadRembgEnv(layout);
   onProgress?.(`Job ${job.jobId}: ${job.elements.length} element(s)`);
   return processElementJob(job, {
-    generation: new CloudflareFluxProvider({ accountId: env.accountId, apiToken: env.apiToken }),
+    generation: new CloudflareFluxProvider({ accountId: env.accountId, apiToken: env.apiToken, model: env.model }),
     rembg: new LocalRembgProvider({
       pythonPath: rembg.pythonPath,
       scriptPath: rembg.scriptPath,

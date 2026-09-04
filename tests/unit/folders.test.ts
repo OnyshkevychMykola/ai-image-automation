@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { ensureSecretsFile, writeSecretsFile } from "../../src/config/folders.ts";
+import { ensureSecretsFile, readSecretsFile, writeSecretsFile } from "../../src/config/folders.ts";
 import { resolveAppLayout } from "../../src/config/paths.ts";
 
 describe("ensureSecretsFile", () => {
@@ -43,5 +43,27 @@ describe("ensureSecretsFile", () => {
     });
     const raw = JSON.parse(await readFile(layout.secretsPath, "utf8"));
     expect(raw.CLOUDFLARE_ACCOUNT_ID).toBe("acc");
+  });
+
+  it("defaults IMAGE_MODEL to flux-1-schnell when not set", async () => {
+    const appRoot = await mkdtemp(path.join(tmpdir(), "elementgen-"));
+    temps.push(appRoot);
+    const layout = resolveAppLayout({ appRoot, resourcesDir: path.join(appRoot, "resources") });
+    await writeSecretsFile(layout, { CLOUDFLARE_ACCOUNT_ID: "acc", CLOUDFLARE_API_TOKEN: "tok" });
+    const secrets = await readSecretsFile(layout);
+    expect(secrets.IMAGE_MODEL).toBe("@cf/black-forest-labs/flux-1-schnell");
+  });
+
+  it("persists a custom IMAGE_MODEL", async () => {
+    const appRoot = await mkdtemp(path.join(tmpdir(), "elementgen-"));
+    temps.push(appRoot);
+    const layout = resolveAppLayout({ appRoot, resourcesDir: path.join(appRoot, "resources") });
+    await writeSecretsFile(layout, {
+      CLOUDFLARE_ACCOUNT_ID: "acc",
+      CLOUDFLARE_API_TOKEN: "tok",
+      IMAGE_MODEL: "@cf/black-forest-labs/flux-2-klein-4b",
+    });
+    const secrets = await readSecretsFile(layout);
+    expect(secrets.IMAGE_MODEL).toBe("@cf/black-forest-labs/flux-2-klein-4b");
   });
 });

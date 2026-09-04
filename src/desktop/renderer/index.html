@@ -97,6 +97,21 @@
           rembg model
           <input class="rembgModelInput" name="rembgModel" value="isnet-general-use" />
         </label>
+        <label class="imageModelLabel">
+          Image generation model
+          <select class="imageModelSelect" name="imageModel">
+            <option value="@cf/black-forest-labs/flux-1-schnell">
+              Flux Schnell (default) — fast &amp; cheap, ~170 free images/day
+            </option>
+            <option value="@cf/black-forest-labs/flux-2-klein-4b">
+              Flux 2 Klein 4B — better quality/prompt accuracy, ~95 free images/day
+            </option>
+          </select>
+        </label>
+        <p class="screenHelp">
+          Both run on Cloudflare's free daily quota (10,000 neurons). Klein 4B produces noticeably better
+          results for tricky prompts (exact counts, fine detail) at roughly half the daily image budget.
+        </p>
         <button type="submit" class="saveSecretsButton">Save secrets</button>
       </form>
       <p class="secretsSaveStatus" aria-live="polite"></p>

@@ -2,7 +2,7 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import type { AppLayout } from "./paths.ts";
-import { parseSecrets, toSecretsFile, type AppSecrets, type SecretsFile } from "./secrets.ts";
+import { DEFAULT_IMAGE_MODEL, parseSecrets, toSecretsFile, type AppSecrets, type SecretsFile } from "./secrets.ts";
 
 function exampleSecretsPath(layout: AppLayout): string | undefined {
   if (existsSync(layout.secretsExamplePath)) return layout.secretsExamplePath;
@@ -29,6 +29,7 @@ export async function ensureSecretsFile(layout: AppLayout): Promise<{ created: b
       CLOUDFLARE_ACCOUNT_ID: "",
       CLOUDFLARE_API_TOKEN: "",
       REMBG_MODEL: "isnet-general-use",
+      IMAGE_MODEL: DEFAULT_IMAGE_MODEL,
     };
     await writeFile(layout.secretsPath, JSON.stringify(blank, null, 2), "utf8");
   }
@@ -41,6 +42,7 @@ export async function readSecretsFile(layout: AppLayout): Promise<SecretsFile> {
     CLOUDFLARE_ACCOUNT_ID: raw.CLOUDFLARE_ACCOUNT_ID ?? "",
     CLOUDFLARE_API_TOKEN: raw.CLOUDFLARE_API_TOKEN ?? "",
     REMBG_MODEL: raw.REMBG_MODEL ?? "isnet-general-use",
+    IMAGE_MODEL: raw.IMAGE_MODEL ?? DEFAULT_IMAGE_MODEL,
   };
 }
 
@@ -59,6 +61,7 @@ export async function writeSecretsFile(layout: AppLayout, secrets: SecretsFile):
     CLOUDFLARE_ACCOUNT_ID: secrets.CLOUDFLARE_ACCOUNT_ID ?? "",
     CLOUDFLARE_API_TOKEN: secrets.CLOUDFLARE_API_TOKEN ?? "",
     REMBG_MODEL: secrets.REMBG_MODEL?.trim() || "isnet-general-use",
+    IMAGE_MODEL: secrets.IMAGE_MODEL?.trim() || DEFAULT_IMAGE_MODEL,
   };
   await writeFile(layout.secretsPath, JSON.stringify(file, null, 2), "utf8");
 }

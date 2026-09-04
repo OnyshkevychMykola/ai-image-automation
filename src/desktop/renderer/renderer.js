@@ -17,6 +17,7 @@ const catalogExtraFieldsInput = document.querySelector(".catalogExtraFieldsInput
 const cloudflareAccountIdInput = document.querySelector(".cloudflareAccountIdInput");
 const cloudflareApiTokenInput = document.querySelector(".cloudflareApiTokenInput");
 const rembgModelInput = document.querySelector(".rembgModelInput");
+const imageModelSelect = document.querySelector(".imageModelSelect");
 const rembgRuntimePathLabel = document.querySelector(".rembgRuntimePathLabel");
 const secretsSaveStatus = document.querySelector(".secretsSaveStatus");
 
@@ -159,6 +160,7 @@ function applyState(state) {
   cloudflareAccountIdInput.value = state.secrets.CLOUDFLARE_ACCOUNT_ID;
   cloudflareApiTokenInput.value = state.secrets.CLOUDFLARE_API_TOKEN;
   rembgModelInput.value = state.secrets.REMBG_MODEL || "isnet-general-use";
+  imageModelSelect.value = state.secrets.IMAGE_MODEL || "@cf/black-forest-labs/flux-1-schnell";
   rembgRuntimePathLabel.textContent = `rembg: ${state.paths.pythonPath}`;
   renderCatalog(state.catalog);
   return state;
@@ -251,6 +253,7 @@ document.querySelector(".secretsForm").addEventListener("submit", async (event) 
     accountId: cloudflareAccountIdInput.value.trim(),
     apiToken: cloudflareApiTokenInput.value.trim(),
     rembgModel: rembgModelInput.value.trim() || "isnet-general-use",
+    imageModel: imageModelSelect.value,
   });
   applyState(state);
   secretsSaveStatus.textContent = state.needsSetup

@@ -47,12 +47,13 @@ export function loadSecretsFromLayout(layout: AppLayout): AppSecrets {
     CLOUDFLARE_ACCOUNT_ID: process.env.CLOUDFLARE_ACCOUNT_ID ?? "",
     CLOUDFLARE_API_TOKEN: process.env.CLOUDFLARE_API_TOKEN ?? "",
     REMBG_MODEL: process.env.REMBG_MODEL ?? "isnet-general-use",
+    IMAGE_MODEL: process.env.IMAGE_MODEL,
   });
 }
 
 export function loadCloudflareEnv(layout: AppLayout = layoutFromCwd()): CloudflareEnv {
   const secrets = loadSecretsFromLayout(layout);
-  return { accountId: secrets.accountId, apiToken: secrets.apiToken };
+  return { accountId: secrets.accountId, apiToken: secrets.apiToken, model: secrets.imageModel };
 }
 
 export function loadRembgEnv(layout: AppLayout = layoutFromCwd()): RembgEnv {

@@ -127,15 +127,19 @@ function registerIpc() {
     },
   );
 
-  ipcMain.handle("secrets:save", async (_event, secrets: { accountId: string; apiToken: string; rembgModel: string }) => {
-    const layout = appLayout();
-    await writeSecretsFile(layout, {
-      CLOUDFLARE_ACCOUNT_ID: secrets.accountId,
-      CLOUDFLARE_API_TOKEN: secrets.apiToken,
-      REMBG_MODEL: secrets.rembgModel || "isnet-general-use",
-    });
-    return appState();
-  });
+  ipcMain.handle(
+    "secrets:save",
+    async (_event, secrets: { accountId: string; apiToken: string; rembgModel: string; imageModel: string }) => {
+      const layout = appLayout();
+      await writeSecretsFile(layout, {
+        CLOUDFLARE_ACCOUNT_ID: secrets.accountId,
+        CLOUDFLARE_API_TOKEN: secrets.apiToken,
+        REMBG_MODEL: secrets.rembgModel || "isnet-general-use",
+        IMAGE_MODEL: secrets.imageModel,
+      });
+      return appState();
+    },
+  );
 
   ipcMain.handle("shell:openOutputs", async () => {
     const layout = appLayout();
