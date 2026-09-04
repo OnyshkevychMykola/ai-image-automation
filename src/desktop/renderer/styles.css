@@ -48,9 +48,11 @@ body {
 .screenNav button,
 .generateActionsRow button,
 .catalogActionsRow button,
+.elementRowsActionsRow button,
+.removeElementRowButton,
 .saveSecretsButton,
 .saveCatalogTypeButton,
-.runElementsTextButton {
+.runElementsButton {
   background: var(--surfaceBackground);
   color: var(--primaryText);
   border: 1px solid var(--borderLine);
@@ -63,7 +65,7 @@ body {
 .runGenerateJobButton,
 .saveCatalogTypeButton,
 .saveSecretsButton,
-.runElementsTextButton {
+.runElementsButton {
   background: var(--accentFill);
   color: var(--accentText);
   border-color: var(--accentFill);
@@ -117,18 +119,37 @@ button:disabled {
 
 .catalogTypeForm,
 .secretsForm,
-.elementsTextForm {
+.elementsForm {
   display: grid;
   gap: 12px;
-  max-width: 560px;
+  max-width: 720px;
 }
 
 .catalogTypeForm label,
 .secretsForm label,
-.elementsTextForm label,
+.elementsForm label,
 .catalogAllowedFieldsGroup {
   display: grid;
   gap: 6px;
+}
+
+.elementRowsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.elementRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.elementRowsActionsRow {
+  display: flex;
 }
 
 .screenSubheading {
@@ -149,13 +170,18 @@ button:disabled {
 }
 
 input,
-textarea {
+textarea,
+select {
   background: var(--surfaceBackground);
   color: var(--primaryText);
   border: 1px solid var(--borderLine);
   border-radius: 6px;
   padding: 8px 10px;
   font: inherit;
+}
+
+input:disabled {
+  color: var(--mutedText);
 }
 
 .catalogTypesList {

@@ -32,25 +32,20 @@
 
       <h3 class="screenSubheading">Or describe elements</h3>
       <p class="screenHelp">
-        Catalog id, optionally with ": refinement". Separate elements with ";". Prefix an id with "+" for a
-        one-off element that isn't in the catalog, e.g. padlock-keys:black color; +ribbon-box:teal ribbon
+        Pick a catalog id and optionally add a refinement, or choose "Custom" for a one-off element that
+        isn't in the catalog. The same catalog id can be added more than once to generate several variants
+        (outputs are numbered automatically, e.g. key-1, key-2).
       </p>
-      <form class="elementsTextForm">
+      <form class="elementsForm">
         <label class="elementsJobIdLabel">
           Job ID
           <input class="elementsJobIdInput" name="jobId" required pattern="[a-zA-Z0-9._-]+" placeholder="casino-set-002" />
         </label>
-        <label class="elementsTextLabel">
-          Elements
-          <textarea
-            class="elementsTextInput"
-            name="elementsText"
-            required
-            rows="3"
-            placeholder="padlock-keys:black color; +ribbon-box:teal ribbon"
-          ></textarea>
-        </label>
-        <button type="submit" class="runElementsTextButton">Generate</button>
+        <ul class="elementRowsList"></ul>
+        <div class="elementRowsActionsRow">
+          <button type="button" class="addElementRowButton">+ Add element</button>
+        </div>
+        <button type="submit" class="runElementsButton">Generate</button>
       </form>
     </section>
 

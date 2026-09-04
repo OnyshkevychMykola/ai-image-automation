@@ -5,9 +5,10 @@ const setupRequiredBanner = document.querySelector(".setupRequiredBanner");
 const selectedJobFilePath = document.querySelector(".selectedJobFilePath");
 const runGenerateJobButton = document.querySelector(".runGenerateJobButton");
 const generateProgressLog = document.querySelector(".generateProgressLog");
-const elementsTextForm = document.querySelector(".elementsTextForm");
+const elementsForm = document.querySelector(".elementsForm");
 const elementsJobIdInput = document.querySelector(".elementsJobIdInput");
-const elementsTextInput = document.querySelector(".elementsTextInput");
+const elementRowsList = document.querySelector(".elementRowsList");
+const addElementRowButton = document.querySelector(".addElementRowButton");
 const catalogTypesList = document.querySelector(".catalogTypesList");
 const catalogReferencePathLabel = document.querySelector(".catalogReferencePathLabel");
 const catalogTypeIdInput = document.querySelector(".catalogTypeIdInput");
@@ -21,6 +22,95 @@ const secretsSaveStatus = document.querySelector(".secretsSaveStatus");
 
 let selectedJobPath = null;
 let selectedReferencePngPath = null;
+let currentCatalog = [];
+
+const MAX_ELEMENT_ROWS = 10;
+
+function populateElementRowCatalogOptions(select) {
+  const previousValue = select.value;
+  select.replaceChildren();
+  const customOption = document.createElement("option");
+  customOption.value = "";
+  customOption.textContent = "Custom (new)";
+  select.append(customOption);
+  for (const type of currentCatalog) {
+    const option = document.createElement("option");
+    option.value = type.id;
+    option.textContent = type.id;
+    select.append(option);
+  }
+  if (currentCatalog.some((type) => type.id === previousValue)) {
+    select.value = previousValue;
+  }
+}
+
+function refreshElementRowCatalogOptions() {
+  for (const select of elementRowsList.querySelectorAll(".elementRowCatalogSelect")) {
+    populateElementRowCatalogOptions(select);
+  }
+}
+
+function applyElementRowMode(row) {
+  const select = row.querySelector(".elementRowCatalogSelect");
+  const idInput = row.querySelector(".elementRowIdInput");
+  const descriptionInput = row.querySelector(".elementRowDescriptionInput");
+  const isCatalog = select.value !== "";
+  idInput.disabled = isCatalog;
+  idInput.value = isCatalog ? select.value : "";
+  descriptionInput.required = !isCatalog;
+  descriptionInput.placeholder = isCatalog ? "Optional refinement, e.g. gold, ornate" : "Description (required)";
+}
+
+function updateAddElementRowButton() {
+  addElementRowButton.disabled = elementRowsList.children.length >= MAX_ELEMENT_ROWS;
+}
+
+function createElementRow() {
+  const row = document.createElement("li");
+  row.className = "elementRow";
+
+  const select = document.createElement("select");
+  select.className = "elementRowCatalogSelect";
+  select.addEventListener("change", () => applyElementRowMode(row));
+
+  const idInput = document.createElement("input");
+  idInput.className = "elementRowIdInput";
+  idInput.placeholder = "id";
+  idInput.required = true;
+  idInput.pattern = "[a-zA-Z0-9._-]+";
+
+  const descriptionInput = document.createElement("input");
+  descriptionInput.className = "elementRowDescriptionInput";
+
+  const removeButton = document.createElement("button");
+  removeButton.type = "button";
+  removeButton.className = "removeElementRowButton";
+  removeButton.textContent = "✕";
+  removeButton.addEventListener("click", () => {
+    if (elementRowsList.children.length <= 1) return;
+    row.remove();
+    updateAddElementRowButton();
+  });
+
+  row.append(select, idInput, descriptionInput, removeButton);
+  populateElementRowCatalogOptions(select);
+  applyElementRowMode(row);
+  return row;
+}
+
+function addElementRow() {
+  if (elementRowsList.children.length >= MAX_ELEMENT_ROWS) return;
+  elementRowsList.append(createElementRow());
+  updateAddElementRowButton();
+}
+
+function collectElementRows() {
+  return [...elementRowsList.children].map((row) => ({
+    id: row.querySelector(".elementRowIdInput").value.trim(),
+    description: row.querySelector(".elementRowDescriptionInput").value.trim(),
+    isCatalog: row.querySelector(".elementRowCatalogSelect").value !== "",
+  }));
+}
 
 function showScreen(name) {
   for (const screen of [generateScreen, catalogScreen, settingsScreen]) {
@@ -40,6 +130,8 @@ function appendLog(line) {
 }
 
 function renderCatalog(types) {
+  currentCatalog = types;
+  refreshElementRowCatalogOptions();
   catalogTypesList.replaceChildren();
   if (!types.length) {
     const empty = document.createElement("li");
@@ -109,13 +201,15 @@ runGenerateJobButton.addEventListener("click", async () => {
   runGenerateJobButton.disabled = false;
 });
 
-elementsTextForm.addEventListener("submit", async (event) => {
+addElementRowButton.addEventListener("click", addElementRow);
+
+elementsForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const jobId = elementsJobIdInput.value.trim();
   appendLog(`Starting ${jobId}`);
   const result = await window.elementGen.runJobFromElements({
     jobId,
-    elementsText: elementsTextInput.value,
+    elements: collectElementRows(),
   });
   if (!result.ok) appendLog(result.error);
 });
@@ -163,6 +257,8 @@ document.querySelector(".secretsForm").addEventListener("submit", async (event) 
     ? "Saved. Account id and API token are still required to generate."
     : "Secrets saved.";
 });
+
+addElementRow();
 
 window.elementGen.onJobLog(appendLog);
 

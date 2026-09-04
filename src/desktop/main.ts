@@ -6,7 +6,7 @@ import type { AppLayout } from "../config/paths.ts";
 import { resolveRuntimeLayout } from "../config/runtime-layout.ts";
 import { runJob, runJobFile } from "../cli/run-job.ts";
 import { parseCatalogType } from "../domain/catalog.ts";
-import { parseElementShorthand } from "../domain/element-shorthand.ts";
+import { resolveElements, type ElementRow } from "../domain/resolve-elements.ts";
 import { parseElementJob } from "../domain/job.ts";
 
 let mainWindow: BrowserWindow | null = null;
@@ -85,11 +85,11 @@ function registerIpc() {
     }
   });
 
-  ipcMain.handle("job:runFromElements", async (_event, payload: { jobId: string; elementsText: string }) => {
+  ipcMain.handle("job:runFromElements", async (_event, payload: { jobId: string; elements: ElementRow[] }) => {
     const layout = appLayout();
     try {
       const catalog = await listCatalogTypes(layout.catalogDir);
-      const elements = parseElementShorthand(payload.elementsText, catalog);
+      const elements = resolveElements(payload.elements, catalog);
       const job = parseElementJob({ jobId: payload.jobId, elements });
       const summary = await runJob(job, layout, (line) => sendLog(line));
       sendLog(`Done. Output: ${summary.outputDir}`);

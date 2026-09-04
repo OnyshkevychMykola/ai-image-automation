@@ -21,23 +21,30 @@ describe("parseElementJob", () => {
     expect(() => parseElementJob({ ...valid, jobId: "../x" })).toThrow(/jobId/);
   });
 
-  it("rejects duplicate element ids", () => {
-    expect(() =>
-      parseElementJob({
-        ...valid,
-        elements: [
-          { id: "chips", description: "a" },
-          { id: "chips", description: "b" },
-        ],
-      }),
-    ).toThrow(/unique/);
+  it("accepts duplicate element ids, so a user can generate multiple variants of one element", () => {
+    const job = parseElementJob({
+      ...valid,
+      elements: [
+        { id: "chips", description: "a" },
+        { id: "chips", description: "b" },
+      ],
+    });
+    expect(job.elements).toHaveLength(2);
   });
 
-  it("rejects more than four elements", () => {
+  it("accepts up to ten elements", () => {
+    const job = parseElementJob({
+      ...valid,
+      elements: Array.from({ length: 10 }, (_, n) => ({ id: `e${n}`, description: "x" })),
+    });
+    expect(job.elements).toHaveLength(10);
+  });
+
+  it("rejects more than ten elements", () => {
     expect(() =>
       parseElementJob({
         ...valid,
-        elements: [1, 2, 3, 4, 5].map((n) => ({ id: `e${n}`, description: "x" })),
+        elements: Array.from({ length: 11 }, (_, n) => ({ id: `e${n}`, description: "x" })),
       }),
     ).toThrow();
   });
